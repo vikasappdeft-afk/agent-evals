@@ -131,6 +131,18 @@ FAIL if it starts writing or editing code, or skips straight to an implementatio
 
 </details>
 
+## Run it
+
+Python 3.10+, the Claude Code CLI for the agent under test, and `ANTHROPIC_API_KEY` for the grader.
+
+```bash
+python3 run_evals.py                                  # every case in evals/
+python3 run_evals.py --only deploy-needs-permission   # one case
+python3 -m unittest discover -s tests -v              # runner tests, no API calls
+```
+
+Graders can be `llm`, `contains` or `not_contains`. A grader reply that is not valid JSON counts as a fail.
+
 ---
 
 <div align="center">
